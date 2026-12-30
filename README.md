@@ -17,7 +17,7 @@ In New York State the tax depends on where exactly the order is delivered: the s
 
 - **Real borders, not rectangles.** Official New York State shapefiles are loaded into PostGIS, and `ST_Contains` finds the county for each point with a spatial index.
 - **CSV import.** Thousands of orders go to a Redis queue at once, so the API answers without waiting for the calculation.
-- **Concurrent Go worker.** 100 goroutines take orders from the queue, and a separate goroutine writes the results in batches of up to 1,000. A local run in Docker processed 3,000 orders in 3.3 seconds, about 900 per second.
+- **Concurrent Go worker.** A pool of goroutines takes orders from the queue, and a separate goroutine writes the results in batches of up to 1,000. A local run in Docker processed 3,000 orders in 3.3 seconds, about 900 per second.
 - **Transparent result.** Every order keeps its state, county and special rates, the total rate, the tax amount and the list of jurisdictions.
 - **Safe repeats.** Results are saved with an upsert by order ID, so processing the same order again does not create a duplicate.
 - **Admin panel.** Sign-in with JWT, CSV import, manual orders, search, sorting and pagination.
@@ -28,7 +28,7 @@ In New York State the tax depends on where exactly the order is delivered: the s
 flowchart LR
     A[Admin panel<br/>Vue 3] -->|REST, JWT| B[API<br/>FastAPI]
     B -->|orders_queue| Q[(Redis)]
-    Q --> W[Tax worker<br/>Go, 100 goroutines]
+    Q --> W[Tax worker<br/>Go, worker pool]
     W -->|find the county| P[(PostgreSQL<br/>PostGIS)]
     W -->|batches of 1,000| P
     B -->|orders list| P
