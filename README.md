@@ -5,7 +5,7 @@
 ![Vue](https://img.shields.io/badge/Vue_3-admin_panel-4FC08D?logo=vuedotjs&logoColor=white)
 ![PostGIS](https://img.shields.io/badge/PostGIS-15--3.5-4169E1?logo=postgresql&logoColor=white)
 
-Calculates sales tax for deliveries in New York State from their coordinates. Built by a team of three for the BetterMe task at the INT20H hackathon.
+Calculates sales tax for deliveries in New York State from their coordinates. Built by a team of four for the BetterMe task at the INT20H hackathon.
 
 In New York State the tax depends on where exactly the order is delivered: the state rate, the county rate and a surcharge in the Metropolitan Commuter Transportation District (MCTD) are added together. An order has only a latitude and a longitude, so the service finds the county by its real border and applies the right rates.
 
