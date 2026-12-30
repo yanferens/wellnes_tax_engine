@@ -1,2 +1,6 @@
 FROM postgis/postgis:15-3.5
-RUN apt-get update && apt-get install -y postgis
+# shp2pgsql comes from Debian: the PostgreSQL apt repository no longer serves this Debian release
+RUN rm -f /etc/apt/sources.list.d/pgdg.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends postgis \
+    && rm -rf /var/lib/apt/lists/*
